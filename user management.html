@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Agent Management System</title>
+  <link rel="stylesheet" href="syle2.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>Sports Agent Management System</h1>
+        <p>Manage users, roles, and player contracts efficiently</p>
+      </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section class="stats-grid">
+      <div class="stat-card admin">
+        <div class="stat-icon">👨‍💼</div>
+        <div class="stat-info">
+          <h3>Total Admins</h3>
+          <p class="stat-number">1</p>
+        </div>
+      </div>
+      <div class="stat-card agent">
+        <div class="stat-icon">🤝</div>
+        <div class="stat-info">
+          <h3>Total Agents</h3>
+          <p class="stat-number">3</p>
+        </div>
+      </div>
+      <div class="stat-card player">
+        <div class="stat-icon">⚽</div>
+        <div class="stat-info">
+          <h3>Total Players</h3>
+          <p class="stat-number">4</p>
+        </div>
+      </div>
+      <div class="stat-card manager">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-info">
+          <h3>Club Managers</h3>
+          <p class="stat-number">3</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="card">
+        <div class="card-header">
+          <h2>User Management</h2>
+          <button class="btn btn-primary" id="addUserBtn">+ Add New User</button>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+          <button class="tab-btn active" data-role="all">All Users</button>
+          <button class="tab-btn" data-role="admin">Admin</button>
+          <button class="tab-btn" data-role="agent">Agents</button>
+          <button class="tab-btn" data-role="player">Players</button>
+          <button class="tab-btn" data-role="club_manager">Managers</button>
+        </div>
+
+        <!-- User Form (Hidden by default) -->
+        <div class="user-form-container" id="userFormContainer">
+          <form class="user-form" id="userForm">
+            <h3>Add New User</h3>
+            <div class="form-grid">
+              <input type="text" placeholder="First Name" id="firstName" required>
+              <input type="text" placeholder="Last Name" id="lastName" required>
+              <input type="text" placeholder="Username" id="username" required>
+              <input type="email" placeholder="Email" id="email" required>
+            </div>
+            <div class="form-grid">
+              <select id="role" required>
+                <option value="">Select Role</option>
+                <option value="admin">Admin</option>
+                <option value="agent">Agent</option>
+                <option value="player">Player</option>
+                <option value="club_manager">Club Manager</option>
+              </select>
+              <select id="status" required>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+                <option value="suspended">Suspended</option>
+              </select>
+              <input type="tel" placeholder="Phone Number" id="phone">
+              <button type="submit" class="btn btn-primary">Add User</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Users Table -->
+        <div class="table-container">
+          <table class="users-table" id="usersTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Phone</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <!-- Table rows will be dynamically inserted here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="scrpt2.js"></script>
+</body>
+</html>

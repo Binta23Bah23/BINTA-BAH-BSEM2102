@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Agent Management System - PHP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Sports Agent Management System</h1>
+                <p>User Management Dashboard</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="all-users">All Users</button>
+            <button class="tab-btn" data-tab="admins">Admins</button>
+            <button class="tab-btn" data-tab="agents">Agents</button>
+            <button class="tab-btn" data-tab="players">Players</button>
+            <button class="tab-btn" data-tab="managers">Managers</button>
+            <button class="tab-btn" data-tab="contracts">Contracts</button>
+            <button class="tab-btn" data-tab="add-user">Add User</button>
+        </nav>
+
+        <!-- Content Areas -->
+        <main class="content">
+
+            <!-- Overview Tab -->
+            <section id="overview" class="tab-content active">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid" id="statsContainer">
+                    <div class="stat-card loading">Loading statistics...</div>
+                </div>
+            </section>
+
+            <!-- All Users Tab -->
+            <section id="all-users" class="tab-content">
+                <h2>All Users</h2>
+                <div class="table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allUsersBody">
+                            <tr><td colspan="8" class="loading">Loading users...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Admins Tab -->
+            <section id="admins" class="tab-content">
+                <h2>Administrators</h2>
+                <div class="table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminsBody">
+                            <tr><td colspan="7" class="loading">Loading admins...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Agents Tab -->
+            <section id="agents" class="tab-content">
+                <h2>Agents</h2>
+                <div class="table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Agency</th>
+                                <th>Commission Rate</th>
+                                <th>Verified</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="agentsBody">
+                            <tr><td colspan="7" class="loading">Loading agents...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Players Tab -->
+            <section id="players" class="tab-content">
+                <h2>Players</h2>
+                <div class="table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Position</th>
+                                <th>Nationality</th>
+                                <th>Agent</th>
+                                <th>Club</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="playersBody">
+                            <tr><td colspan="8" class="loading">Loading players...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Managers Tab -->
+            <section id="managers" class="tab-content">
+                <h2>Club Managers</h2>
+                <div class="table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="managersBody">
+                            <tr><td colspan="7" class="loading">Loading managers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Contracts Tab -->
+            <section id="contracts" class="tab-content">
+                <h2>Contracts</h2>
+                <div class="table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Agent</th>
+                                <th>Player</th>
+                                <th>Club</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Salary</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contractsBody">
+                            <tr><td colspan="9" class="loading">Loading contracts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add User Tab -->
+            <section id="add-user" class="tab-content">
+                <h2>Add New User</h2>
+                <form id="addUserForm" class="user-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username">Username *</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name *</label>
+                            <input type="text" id="first_name" name="first_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Last Name *</label>
+                            <input type="text" id="last_name" name="last_name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="role">Role *</label>
+                            <select id="role" name="role" required>
+                                <option value="">Select a role</option>
+                                <option value="admin">Admin</option>
+                                <option value="agent">Agent</option>
+                                <option value="player">Player</option>
+                                <option value="club_manager">Club Manager</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create User</button>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
